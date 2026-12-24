@@ -1,360 +1,36 @@
-<!DOCTYPE html>
-<html lang="hi">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Aryavarta Quantum Neural Logger</title>
-  <style>
-    :root {
-      --space-bg: #020617;
-      --card-bg: rgba(15, 23, 42, 0.7);
-      --neon-cyan: #38bdf8;
-      --neon-emerald: #34d399;
-      --neon-purple: #818cf8;
-      --text-main: #f8fafc;
-      --text-muted: #94a3b8;
-    }
+Skip to content
+Install GitHub Mobile for Android
+GitHub Mobile for Android
+mr2Ashish
+voice-logger
+Repository navigation
+Code
+Issues
+Pull requests
+Actions
+Projects
+Security and quality
+Insights
+Comparing changes
+Choose two branches to see what’s changed or to start a new pull request. If you need to, you can also  or learn more about diff comparisons.
+ 
+...
+ 
+ Able to merge. These branches can be automatically merged.
+Discuss and review the changes in this comparison with others. Learn about pull requests
+ 1 commit
+ 1 file changed
+ 1 contributor
+Commits on Dec 24, 2026
+Update index.html
 
-    body {
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      text-align: center;
-      margin: 0;
-      padding: 0;
-      min-height: 100vh;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      background: var(--space-bg);
-      color: var(--text-main);
-      overflow: hidden;
-      position: relative;
-    }
-
-    #spaceCanvas {
-      position: absolute;
-      top: 0; left: 0; width: 100%; height: 100%;
-      z-index: 0;
-      pointer-events: none;
-    }
-
-    .container {
-      width: 100%;
-      max-width: 480px;
-      padding: 20px;
-      box-sizing: border-box;
-      position: relative;
-      z-index: 2;
-    }
-
-    .card {
-      background: var(--card-bg);
-      backdrop-filter: blur(30px);
-      -webkit-backdrop-filter: blur(30px);
-      padding: 40px 25px;
-      border-radius: 32px;
-      box-shadow: 0 30px 90px rgba(0, 0, 0, 0.9), inset 0 1px 0 rgba(255, 255, 255, 0.25), 0 0 50px rgba(56, 189, 248, 0.15);
-      border: 1px solid rgba(56, 189, 248, 0.4);
-      position: relative;
-      overflow: hidden;
-      transform: translateY(0);
-      animation: cardFloat 6s ease-in-out infinite alternate;
-    }
-
-    @keyframes cardFloat {
-      0% { transform: translateY(0px); box-shadow: 0 30px 90px rgba(0, 0, 0, 0.9), inset 0 1px 0 rgba(255, 255, 255, 0.25), 0 0 50px rgba(56, 189, 248, 0.15); }
-      100% { transform: translateY(-6px); box-shadow: 0 35px 100px rgba(0, 0, 0, 0.95), inset 0 1px 0 rgba(255, 255, 255, 0.3), 0 0 70px rgba(52, 211, 153, 0.2); }
-    }
-
-    /* Cybernetic Border Lines */
-    .card::before {
-      content: '';
-      position: absolute;
-      top: 0; left: 0; width: 120px; height: 3px;
-      background: linear-gradient(90deg, var(--neon-cyan), transparent);
-    }
-    .card::after {
-      content: '';
-      position: absolute;
-      bottom: 0; right: 0; width: 120px; height: 3px;
-      background: linear-gradient(270deg, var(--neon-emerald), transparent);
-    }
-
-    .brand-logo {
-      font-size: 35px;
-      margin-bottom: 2px;
-      background: linear-gradient(135deg, var(--neon-cyan), var(--neon-purple), var(--neon-emerald));
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      font-weight: 900;
-      letter-spacing: -0.5px;
-    }
-
-    .subtitle {
-      color: var(--text-muted);
-      font-size: 11px;
-      text-transform: uppercase;
-      letter-spacing: 4px;
-      margin-bottom: 22px;
-    }
-
-    .badge {
-      background: rgba(56, 189, 248, 0.1);
-      color: var(--neon-cyan);
-      font-size: 13px;
-      padding: 8px 18px;
-      border-radius: 30px;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 20px;
-      border: 1px solid rgba(56, 189, 248, 0.3);
-      box-shadow: 0 0 15px rgba(56, 189, 248, 0.15);
-    }
-
-    /* Holographic AI Core Character with Multi-Layer Rings */
-    .ai-orb-container {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      height: 80px;
-      margin: 5px 0 15px 0;
-    }
-
-    .ai-orb {
-      width: 50px;
-      height: 50px;
-      border-radius: 50%;
-      background: radial-gradient(circle at 30% 30%, var(--neon-cyan), var(--space-bg));
-      box-shadow: 0 0 25px var(--neon-cyan), inset 0 0 12px rgba(255, 255, 255, 0.7);
-      position: relative;
-    }
-
-    .ai-orb.speaking {
-      animation: orbPulse 0.7s infinite alternate ease-in-out;
-    }
-
-    .ai-orb::before {
-      content: '';
-      position: absolute;
-      top: -10px; left: -10px; right: -10px; bottom: -10px;
-      border-radius: 50%;
-      border: 1px dashed rgba(52, 211, 153, 0.6);
-      animation: orbSpinFast 4s infinite linear;
-    }
-
-    .ai-orb::after {
-      content: '';
-      position: absolute;
-      top: -18px; left: -18px; right: -18px; bottom: -18px;
-      border-radius: 50%;
-      border: 1px solid rgba(56, 189, 248, 0.3);
-      animation: orbSpinSlow 10s infinite linear reverse;
-    }
-
-    @keyframes orbPulse {
-      0% { transform: scale(0.92); box-shadow: 0 0 15px var(--neon-cyan), 0 0 5px var(--neon-emerald); }
-      100% { transform: scale(1.18); box-shadow: 0 0 40px var(--neon-cyan), 0 0 25px var(--neon-emerald); }
-    }
-
-    @keyframes orbSpinFast {
-      0% { transform: rotate(0deg); }
-      100% { transform: rotate(360deg); }
-    }
-
-    @keyframes orbSpinSlow {
-      0% { transform: rotate(0deg); }
-      100% { transform: rotate(360deg); }
-    }
-
-    .progress-track {
-      width: 100%;
-      height: 5px;
-      background: rgba(255, 255, 255, 0.08);
-      border-radius: 3px;
-      margin-bottom: 25px;
-      overflow: hidden;
-    }
-    .progress-fill {
-      height: 100%;
-      background: linear-gradient(90deg, var(--neon-cyan), var(--neon-emerald));
-      width: 0%;
-      transition: width 0.6s cubic-bezier(0.16, 1, 0.3, 1);
-      box-shadow: 0 0 12px var(--neon-cyan);
-    }
-
-    #questionBox {
-      font-size: 19px;
-      font-weight: 600;
-      color: var(--text-main);
-      margin-bottom: 20px;
-      line-height: 1.5;
-      min-height: 60px;
-    }
-
-    textarea {
-      width: 100%;
-      padding: 18px;
-      border-radius: 16px;
-      border: 1px solid rgba(56, 189, 248, 0.25);
-      background: rgba(2, 6, 23, 0.7);
-      color: #fff;
-      font-size: 16px;
-      min-height: 110px;
-      resize: none;
-      box-sizing: border-box;
-      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-      outline: none;
-      font-family: inherit;
-    }
-    textarea:focus {
-      border-color: var(--neon-cyan);
-      box-shadow: 0 0 30px rgba(56, 189, 248, 0.35), inset 0 0 10px rgba(56, 189, 248, 0.15);
-      background: rgba(2, 6, 23, 0.9);
-    }
-
-    .btn {
-      background: linear-gradient(135deg, var(--neon-emerald), #059669);
-      color: #fff;
-      border: none;
-      padding: 18px 30px;
-      border-radius: 16px;
-      font-size: 17px;
-      font-weight: 700;
-      cursor: pointer;
-      width: 100%;
-      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-      box-shadow: 0 10px 30px rgba(16, 185, 129, 0.35);
-      margin-top: 20px;
-    }
-    .btn:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 15px 35px rgba(16, 185, 129, 0.5);
-    }
-    .btn:active {
-      transform: translateY(0);
-    }
-    .btn:disabled {
-      background: #1e293b;
-      color: #475569;
-      cursor: not-allowed;
-      box-shadow: none;
-      transform: none;
-    }
-
-    #status {
-      margin-top: 20px;
-      font-size: 14px;
-      color: var(--text-muted);
-    }
-
-    .hidden { display: none !important; }
-
-    .fade-in {
-      animation: fadeInAnim 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-    }
-    @keyframes fadeInAnim {
-      from { opacity: 0; transform: scale(0.96) translateY(12px); }
-      to { opacity: 1; transform: scale(1) translateY(0); }
-    }
-  </style>
-</head>
-<body>
-  <!-- Hyperrealistic 3D Starfield & Nebula Canvas -->
-  <canvas id="spaceCanvas"></canvas>
-
-  <div class="container">
-    <div class="card fade-in">
-      <div class="brand-logo">⚡ ARYAVARTA</div>
-      <div class="subtitle">Quantum Neural Systems</div>
-      
-      <div class="badge" id="phoneBadge">
-        <span>🛡️</span> <span id="badgeText">Establishing Link...</span>
-      </div>
-
-      <!-- Start View -->
-      <div id="startSection">
-        <p id="instructionText" style="color: var(--text-muted); font-size: 14px; margin-bottom: 25px; line-height: 1.6;">
-          क्वांटम वॉयस लॉगिंग सिस्टम तैयार है। रोबोट आपका मार्गदर्शन करेगा, और आप किसी भी भाषा में अपना विवरण दर्ज कर सकते हैं।
-        </p>
-        <button class="btn" id="startBtn" onclick="startLogging()">▶️ क्वांटम सत्र शुरू करें (Initiate)</button>
-      </div>
-
-      <!-- Active Quiz View -->
-      <div id="quizSection" class="hidden">
-        <div class="progress-track">
-          <div class="progress-fill" id="progressFill"></div>
-        </div>
-
-        <!-- Holographic AI Core Orb Character -->
-        <div class="ai-orb-container">
-          <div class="ai-orb" id="aiOrb"></div>
-        </div>
-
-        <div id="questionBox">Synchronizing Neural Interface...</div>
-        <textarea id="answerInput" placeholder="यहाँ अपना उत्तर लिखें... (Hindi, Marathi, English)"></textarea>
-        <button class="btn" id="nextBtn" onclick="submitAnswer()">अगला चरण ➔ (Proceed)</button>
-      </div>
-
-      <div id="status"></div>
-    </div>
-  </div>
-
-  <script>
-    // --- ADVANCED 3D INTERACTIVE SPACE STARFIELD & MOUSE PARALLAX ENGINE ---
-    const canvas = document.getElementById("spaceCanvas");
-    const ctx = canvas.getContext("2d");
-    let width = canvas.width = window.innerWidth;
-    let height = canvas.height = window.innerHeight;
-
-    let mouseX = width / 2;
-    let mouseY = height / 2;
-
-    window.addEventListener("resize", () => {
-      width = canvas.width = window.innerWidth;
-      height = canvas.height = window.innerHeight;
-    });
-
-    window.addEventListener("mousemove", (e) => {
-      mouseX = e.clientX;
-      mouseY = e.clientY;
-    });
-
-    const stars = Array.from({ length: 180 }, () => ({
-      x: (Math.random() - 0.5) * width * 2,
-      y: (Math.random() - 0.5) * height * 2,
-      z: Math.random() * width,
-      size: Math.random() * 1.8 + 0.4,
-      color: Math.random() > 0.3 ? "rgba(56, 189, 248, " : "rgba(52, 211, 153, "
-    }));
-
-    function animateSpace() {
-      ctx.fillStyle = "#020617";
-      ctx.fillRect(0, 0, width, height);
-      
-      const cx = width / 2 + (mouseX - width / 2) * 0.05;
-      const cy = height / 2 + (mouseY - height / 2) * 0.05;
-
-      stars.forEach(star => {
-        star.z -= 0.4;
-        if (star.z <= 0) star.z = width;
-
-        const k = 300 / star.z;
-        const px = star.x * k + cx;
-        const py = star.y * k + cy;
-
-        if (px >= 0 && px <= width && py >= 0 && py <= height) {
-          const pSize = Math.max(0, (1 - star.z / width) * star.size * 2);
-          const opacity = (1 - star.z / width);
-          ctx.fillStyle = star.color + opacity + ")";
-          ctx.beginPath();
-          ctx.arc(px, py, pSize, 0, Math.PI * 2);
-          ctx.fill();
-        }
-      });
-      requestAnimationFrame(animateSpace);
-    }
-    animateSpace();
-
+@theashishsaket-hue
+theashishsaket-hue authored 21 seconds ago
+ Showing  with 411 additions and 112 deletions.
+  523 changes: 411 additions & 112 deletions523  
+index.html
+Original file line number	Diff line number	Diff line change
+@@ -358,120 +358,419 @@
     // --- APP CORE & SPEECH LOGIC ---
     const WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbyYKKseOqevLp_LfHzGQIPjhQo3TzEYk_IEUhaz2NzqWxYj3ZyhiThULc3QG7tN3jl2/exec";
 
@@ -389,44 +65,233 @@
     function speak(text, callback) {
       if (!synth) { if (callback) callback(); return; }
       synth.cancel();
-      
+
       setTimeout(() => {
         const utter = new SpeechSynthesisUtterance(text);
         utter.lang = 'hi-IN';
         utter.rate = 0.95;
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>24/7 Voice Logger</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
+    <style>
+        @keyframes pulse-ring {
+            0% { transform: scale(0.9); opacity: 0.8; }
+            50% { transform: scale(1.15); opacity: 0.3; }
+            100% { transform: scale(0.9); opacity: 0.8; }
+        }
+        .recording-ring {
+            animation: pulse-ring 2s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
+        }
+        body {
+            background-color: #0f172a;
+            color: #f8fafc;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            touch-action: manipulation;
+        }
+        #blackoutOverlay {
+            background-color: #000000;
+            touch-action: manipulation;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between p-4 max-w-md mx-auto">
+
+    <!-- Stealth / Blackout Overlay (Simulates Display Off while keeping Mic & Wake Lock alive) -->
+    <div id="blackoutOverlay" class="hidden fixed inset-0 z-50 flex flex-col items-center justify-center select-none">
+        <div id="stealthIndicator" class="text-[10px] text-zinc-800 font-mono tracking-widest uppercase">
+            ● REC • DOUBLE-TAP TO WAKE
+        </div>
+    </div>
+
+    <!-- Header & Status -->
+    <header class="flex items-center justify-between pt-2 pb-4 border-b border-slate-800">
+        <div>
+            <h1 class="text-xl font-bold tracking-tight text-white">Voice Vault 24/7</h1>
+            <p id="driveStatus" class="text-xs text-slate-400">Drive: Not Connected</p>
+        </div>
+        <div id="awakeBadge" class="px-3 py-1 rounded-full text-xs font-semibold bg-slate-800 text-slate-400 border border-slate-700 flex items-center gap-1.5">
+            <span class="w-2 h-2 rounded-full bg-slate-500"></span>
+            NO SHOW / SLEEP
+        </div>
+    </header>
+
+    <!-- Main Visualizer Area -->
+    <main class="flex-1 flex flex-col items-center justify-center my-6 gap-5">
+
+        <!-- Big Status Indicator -->
+        <div class="relative flex items-center justify-center w-48 h-48">
+            <div id="pulseRing" class="hidden absolute inset-0 rounded-full bg-emerald-500/20 recording-ring"></div>
+            <button id="toggleBtn" class="relative z-10 w-36 h-36 rounded-full bg-slate-800 border-4 border-slate-700 flex flex-col items-center justify-center shadow-2xl transition-all active:scale-95">
+                <svg id="micIcon" class="w-12 h-12 text-slate-400 mb-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 116 0v6a3 3 0 01-3 3z"></path>
+                </svg>
+                <span id="btnText" class="text-sm font-bold tracking-wider text-slate-300">START</span>
+            </button>
+        </div>
+
+        <!-- Timer & Chunk Info -->
+        <div class="text-center">
+            <div id="timerDisplay" class="text-3xl font-mono font-bold text-slate-200 tracking-widest">00:00:00</div>
+            <p id="chunkInfo" class="text-xs text-slate-400 mt-1">Auto-saves voice only to Drive every <span id="chunkLabel">5</span> mins</p>
+        </div>
+
+        <!-- Display Mode Controls (Always-On vs Blackout/Screen Off) -->
+        <div class="flex items-center gap-2 w-full max-w-xs">
+            <button id="blackoutBtn" class="flex-1 py-2.5 px-3 rounded-xl bg-slate-900 hover:bg-black border border-slate-700 text-xs font-semibold text-slate-300 flex items-center justify-center gap-2 transition">
+                <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path>
+                </svg>
+                Screen Off Mode
+            </button>
+        </div>
+
+        <!-- Audio Level Meter -->
+        <div class="w-full max-w-xs h-3 bg-slate-800 rounded-full overflow-hidden border border-slate-700">
+            <div id="volumeBar" class="h-full bg-emerald-500 w-0 transition-all duration-75"></div>
+        </div>
+
+    </main>
+
+    <!-- Settings & Drive Config Drawer -->
+    <section class="bg-slate-900/90 border border-slate-800 rounded-2xl p-4 space-y-4">
+        <div class="flex items-center justify-between">
+            <h2 class="text-sm font-semibold text-slate-200">Google Drive Sync</h2>
+            <button id="authBtn" class="px-3 py-1.5 bg-blue-600 hover:bg-blue-500 text-white text-xs font-semibold rounded-lg transition">
+                Connect Drive
+            </button>
+        </div>
+
+        <div class="space-y-2">
+            <label class="block text-xs text-slate-400">Google OAuth Client ID</label>
+            <input id="clientIdInput" type="text" value="656797886866-4mrmcq8tr3skbic5p0dlscadi5ule7nr.apps.googleusercontent.com" placeholder="Paste Client ID (ends with .apps.googleusercontent.com)" 
+                class="w-full px-3 py-2 text-xs bg-slate-950 border border-slate-700 rounded-lg text-slate-200 focus:outline-none focus:border-blue-500">
+        </div>
+
+        <div class="flex items-center justify-between gap-2">
+            <label class="text-xs text-slate-400">Save Chunk Every (mins):</label>
+            <select id="chunkIntervalSelect" class="bg-slate-950 border border-slate-700 text-slate-200 text-xs rounded-lg px-2 py-1.5">
+                <option value="1">1 min (Test)</option>
+                <option value="5" selected>5 mins</option>
+                <option value="10">10 mins</option>
+                <option value="15">15 mins</option>
+                <option value="30">30 mins</option>
+            </select>
+        </div>
+
+        <div class="flex items-center justify-between gap-2">
+            <label class="text-xs text-slate-400">Show subtle dot in Screen Off:</label>
+            <input id="stealthDotToggle" type="checkbox" checked class="w-4 h-4 accent-emerald-500">
+        </div>
+
+        <!-- Sandbox Preview Warning -->
+        <div id="iframeWarning" class="hidden p-2.5 rounded-lg bg-amber-950/60 border border-amber-500/40 text-[11px] text-amber-200 leading-relaxed">
+            <strong>Preview Window Detected:</strong> Google blocks Drive login popups inside embedded previews. To connect Drive, save this HTML file and open it on <code>http://localhost</code> or host it (e.g., GitHub Pages / Netlify).
+        </div>
+
+        <!-- Activity Log -->
+        <div class="pt-2 border-t border-slate-800">
+            <div class="flex justify-between items-center mb-1">
+                <span class="text-[11px] font-semibold text-slate-400 uppercase tracking-wider">Sync Log</span>
+                <button id="clearLogBtn" class="text-[10px] text-slate-500 hover:text-slate-300">Clear</button>
+            </div>
+            <div id="logBox" class="h-24 overflow-y-auto bg-slate-950 rounded-lg p-2 text-[11px] font-mono text-slate-400 space-y-1 border border-slate-800/80">
+                <div>> System ready. Enter Client ID & Connect Drive.</div>
+            </div>
+        </div>
+    </section>
 
         const orb = document.getElementById("aiOrb");
-        
+    <!-- Notice Footer -->
+    <footer class="mt-3 text-center">
+        <p class="text-[10px] text-slate-500">
+            Use <strong>Screen Off Mode</strong> instead of the power button to keep recording 24/7. Double-tap the black screen to wake.
+        </p>
+    </footer>
+
+    <script>
+        // --- State Variables ---
+        let isRecording = false;
+        let mediaStream = null;
+        let mediaRecorder = null;
+        let wakeLock = null;
+        let audioContext = null;
+        let analyser = null;
+        let animationFrameId = null;
+
         utter.onstart = () => orb.classList.add("speaking");
         utter.onend = () => { 
           orb.classList.remove("speaking"); 
           if (callback) callback(); 
         };
-        
+        let accessToken = null;
+        let tokenClient = null;
+
         synth.speak(utter);
       }, 150);
     }
+        let sessionStartTime = null;
+        let timerInterval = null;
+        let chunkTimeout = null;
+        let currentChunks = [];
+        let chunkCount = 0;
+
+        // --- UI Elements ---
+        const toggleBtn = document.getElementById('toggleBtn');
+        const btnText = document.getElementById('btnText');
+        const micIcon = document.getElementById('micIcon');
+        const pulseRing = document.getElementById('pulseRing');
+        const awakeBadge = document.getElementById('awakeBadge');
+        const driveStatus = document.getElementById('driveStatus');
+        const timerDisplay = document.getElementById('timerDisplay');
+        const volumeBar = document.getElementById('volumeBar');
+        const authBtn = document.getElementById('authBtn');
+        const clientIdInput = document.getElementById('clientIdInput');
+        const chunkIntervalSelect = document.getElementById('chunkIntervalSelect');
+        const chunkLabel = document.getElementById('chunkLabel');
+        const logBox = document.getElementById('logBox');
+        const clearLogBtn = document.getElementById('clearLogBtn');
+        const blackoutBtn = document.getElementById('blackoutBtn');
+        const blackoutOverlay = document.getElementById('blackoutOverlay');
+        const stealthIndicator = document.getElementById('stealthIndicator');
+        const stealthDotToggle = document.getElementById('stealthDotToggle');
+        const iframeWarning = document.getElementById('iframeWarning');
+
+        // Detect if running inside a sandboxed preview iframe
+        if (window.self !== window.top || window.location.hostname.includes('scf.usercontent.goog')) {
+            iframeWarning.classList.remove('hidden');
+        }
 
     function startLogging() {
       if (detectedPhone.length !== 10) return;
       document.getElementById("startSection").classList.add("hidden");
-      
+
       const quiz = document.getElementById("quizSection");
       quiz.classList.remove("hidden");
       quiz.classList.add("fade-in");
-      
+
       askQuestion();
     }
+        // Load saved Client ID
+        const savedClientId = localStorage.getItem('gdrive_client_id');
+        if (savedClientId) {
+            clientIdInput.value = savedClientId;
+        }
 
     function askQuestion() {
       document.getElementById("answerInput").value = "";
       document.getElementById("answerInput").focus();
-      
+
       const progressPercent = ((currentStep) / questions.length) * 100;
       document.getElementById("progressFill").style.width = progressPercent + "%";
-      
+
       document.getElementById("questionBox").innerHTML = `क्वांटम चरण ${currentStep + 1} / 4<br><span style="color:var(--neon-cyan);">${questions[currentStep]}</span>`;
-      
+
       speak(questions[currentStep]);
 
       if (currentStep === questions.length - 1) {
@@ -475,3 +340,237 @@
   </script>
 </body>
 </html>
+        chunkIntervalSelect.addEventListener('change', () => {
+            chunkLabel.textContent = chunkIntervalSelect.value;
+        });
+
+        clearLogBtn.addEventListener('click', () => {
+            logBox.innerHTML = '';
+        });
+
+        // --- Blackout / Screen Off Mode ---
+        blackoutBtn.addEventListener('click', async () => {
+            stealthIndicator.style.display = stealthDotToggle.checked ? 'block' : 'none';
+            blackoutOverlay.classList.remove('hidden');
+
+            // Request fullscreen if supported to hide address bar & navigation
+            if (document.documentElement.requestFullscreen) {
+                try {
+                    await document.documentElement.requestFullscreen();
+                } catch (e) { /* Ignore if rejected */ }
+            }
+            addLog('Entered Screen Off (Blackout) mode. Double-tap to wake.');
+        });
+
+        let lastTap = 0;
+        blackoutOverlay.addEventListener('touchend', handleWakeTap);
+        blackoutOverlay.addEventListener('click', handleWakeTap);
+
+        function handleWakeTap(e) {
+            const currentTime = new Date().getTime();
+            const tapLength = currentTime - lastTap;
+            if (tapLength < 400 && tapLength > 0) {
+                exitBlackoutMode();
+                e.preventDefault();
+            }
+            lastTap = currentTime;
+        }
+
+        async function exitBlackoutMode() {
+            blackoutOverlay.classList.add('hidden');
+            if (document.fullscreenElement && document.exitFullscreen) {
+                try {
+                    await document.exitFullscreen();
+                } catch (e) { /* Ignore */ }
+            }
+        }
+
+        function addLog(message, type = 'info') {
+            const time = new Date().toLocaleTimeString([], { hour12: false });
+            const color = type === 'error' ? 'text-rose-400' : type === 'success' ? 'text-emerald-400' : 'text-slate-400';
+            const div = document.createElement('div');
+            div.className = color;
+            div.textContent = `[${time}] ${message}`;
+            logBox.appendChild(div);
+            logBox.scrollTop = logBox.scrollHeight;
+        }
+
+        // --- Screen Wake Lock (Keeps Phone Awake) ---
+        async function requestWakeLock() {
+            if ('wakeLock' in navigator) {
+                try {
+                    wakeLock = await navigator.wakeLock.request('screen');
+                    updateAwakeUI(true);
+                    addLog('Screen Wake Lock active (AWAKE).', 'success');
+                    wakeLock.addEventListener('release', () => {
+                        if (isRecording) updateAwakeUI(false);
+                    });
+                } catch (err) {
+                    addLog(`Wake Lock failed: ${err.message}`, 'error');
+                }
+            } else {
+                addLog('Wake Lock API not supported on this browser.', 'error');
+            }
+        }
+
+        function releaseWakeLock() {
+            if (wakeLock !== null) {
+                wakeLock.release();
+                wakeLock = null;
+            }
+            updateAwakeUI(false);
+        }
+
+        function updateAwakeUI(isAwake) {
+            if (isAwake) {
+                awakeBadge.className = 'px-3 py-1 rounded-full text-xs font-semibold bg-emerald-950 text-emerald-400 border border-emerald-500/40 flex items-center gap-1.5';
+                awakeBadge.innerHTML = '<span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>AWAKE / LISTENING';
+            } else {
+                awakeBadge.className = 'px-3 py-1 rounded-full text-xs font-semibold bg-slate-800 text-slate-400 border border-slate-700 flex items-center gap-1.5';
+                awakeBadge.innerHTML = '<span class="w-2 h-2 rounded-full bg-slate-500"></span>NO SHOW / SLEEP';
+            }
+        }
+
+        // Re-acquire wake lock if tab becomes visible again
+        document.addEventListener('visibilitychange', async () => {
+            if (wakeLock !== null && document.visibilityState === 'visible' && isRecording) {
+                await requestWakeLock();
+            }
+        });
+
+        // --- Google Drive OAuth ---
+        authBtn.addEventListener('click', () => {
+            const clientId = clientIdInput.value.trim();
+            if (!clientId) {
+                addLog('Please enter your Google OAuth Client ID first.', 'error');
+                return;
+            }
+            if (clientId.startsWith('GOCSPX-')) {
+                addLog('That is a Client Secret (GOCSPX-...). Please paste your Client ID (ends with .apps.googleusercontent.com).', 'error');
+                return;
+            }
+            if (!clientId.endsWith('.apps.googleusercontent.com')) {
+                addLog('Warning: Client ID usually ends with .apps.googleusercontent.com', 'error');
+            }
+            localStorage.setItem('gdrive_client_id', clientId);
+
+            // Prevent GSI popup console error when running inside the sandboxed preview iframe
+            if (window.self !== window.top || window.location.hostname.includes('scf.usercontent.goog')) {
+                addLog('Cannot open Google Sign-In popup inside the Preview window. Save this HTML file and open it directly in Chrome/Safari (e.g. via http://localhost) to connect Drive.', 'error');
+                return;
+            }
+
+            if (!window.google || !google.accounts) {
+                addLog('Google Identity Services failed to load. Check internet.', 'error');
+                return;
+            }
+
+            try {
+                tokenClient = google.accounts.oauth2.initTokenClient({
+                    client_id: clientId,
+                    scope: 'https://www.googleapis.com/auth/drive.file',
+                    callback: (tokenResponse) => {
+                        if (tokenResponse.error) {
+                            addLog(`Drive Auth Error: ${tokenResponse.error}`, 'error');
+                            return;
+                        }
+                        accessToken = tokenResponse.access_token;
+                        driveStatus.textContent = 'Drive: Connected & Ready';
+                        driveStatus.className = 'text-xs text-emerald-400 font-medium';
+                        authBtn.textContent = 'Re-Connect';
+                        authBtn.className = 'px-3 py-1.5 bg-slate-800 hover:bg-slate-700 text-emerald-400 text-xs font-semibold rounded-lg border border-emerald-500/30 transition';
+                        addLog('Connected to Google Drive successfully!', 'success');
+                    },
+                    error_callback: (err) => {
+                        if (err && err.type === 'popup_failed_to_open') {
+                            addLog('Popup blocked! Save this HTML file and open it in its own browser tab (not inside a preview iframe).', 'error');
+                        } else {
+                            addLog(`OAuth Error: ${err?.message || err?.type || 'Unknown error'}`, 'error');
+                        }
+                    }
+                });
+
+                tokenClient.requestAccessToken();
+            } catch (err) {
+                addLog(`Failed to start Google Auth: ${err.message}`, 'error');
+            }
+        });
+
+        function updateTimer() {
+            const elapsed = Math.floor((Date.now() - sessionStartTime) / 1000);
+            const h = String(Math.floor(elapsed / 3600)).padStart(2, '0');
+            const m = String(Math.floor((elapsed % 3600) / 60)).padStart(2, '0');
+            const s = String(elapsed % 60).padStart(2, '0');
+            timerDisplay.textContent = `${h}:${m}:${s}`;
+        }
+
+        // --- Start / Stop Recording Controls ---
+        toggleBtn.addEventListener('click', () => {
+            if (isRecording) {
+                stopRecording();
+            } else {
+                startRecording();
+            }
+        });
+
+        async function startRecording() {
+            try {
+                // Request microphone access (voice only, no video)
+                mediaStream = await navigator.mediaDevices.getUserMedia({
+                    audio: {
+                        echoCancellation: true,
+                        noiseSuppression: true,
+                        autoGainControl: true
+                    }
+                });
+
+                isRecording = true;
+                chunkCount = 0;
+                sessionStartTime = Date.now();
+
+                // Update UI to Awake / Recording state
+                btnText.textContent = 'STOP';
+                btnText.className = 'text-sm font-bold tracking-wider text-rose-400';
+                micIcon.className = 'w-12 h-12 text-rose-400 mb-1';
+                toggleBtn.className = 'relative z-10 w-36 h-36 rounded-full bg-rose-950/50 border-4 border-rose-500 flex flex-col items-center justify-center shadow-2xl transition-all active:scale-95';
+                pulseRing.classList.remove('hidden');
+
+                // Keep screen awake & start visualizer
+                await requestWakeLock();
+                setupVisualizer(mediaStream);
+
+                // Start timer
+                timerInterval = setInterval(updateTimer, 1000);
+                updateTimer();
+
+                // Begin first audio chunk
+                startNewChunk();
+                addLog('Microphone active. Recording started!', 'success');
+            } catch (err) {
+                addLog(`Microphone error: ${err.message}`, 'error');
+                isRecording = false;
+            }
+        }
+
+        function startNewChunk() {
+            if (!isRecording || !mediaStream) return;
+
+            currentChunks = [];
+            chunkCount++;
+            const currentChunkNum = chunkCount;
+            const intervalMins = parseInt(chunkIntervalSelect.value, 10) || 5;
+
+            // Choose supported audio format
+            const mimeType = MediaRecorder.isTypeSupported(
+Footer
+© 2026 GitHub, Inc.
+Footer navigation
+Terms
+Privacy
+Security
+Status
+Community
+Docs
+Contact
+Manage cookies
+Do not share my personal information
